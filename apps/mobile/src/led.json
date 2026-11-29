@@ -1,0 +1,10 @@
+{
+  "dispositivo": "BJ_LED",
+  "mac": "AA:BB:CC:DD:EE:FF",
+  "servico": "0xEEA0",
+  "caracteristica": "0xEE01",
+  "comandos": {
+    "ligar": "6996020101",
+    "desligar": "6996020100"
+  }
+}

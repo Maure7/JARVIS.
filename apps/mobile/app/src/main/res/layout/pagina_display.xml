@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:id="@+id/conteudo" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical" android:gravity="center_horizontal" android:padding="24dp">
+
+        <TextClock android:id="@+id/hora" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="24dp" android:format24Hour="HH:mm" android:format12Hour="HH:mm"
+            android:textSize="76sp" android:fontFamily="sans-serif-thin" android:textColor="#EEF1F7" />
+        <TextClock android:id="@+id/data" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:format24Hour="EEEE, d 'de' MMMM" android:format12Hour="EEEE, d 'de' MMMM"
+            android:textSize="15sp" android:textColor="#8B93A7" />
+
+        <!-- interruptor de assistente: desligado = Jarvis, ligado = Mega Brain (troca a voz do Gemini junto) -->
+        <LinearLayout android:id="@+id/trocaAssistente" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="14dp" android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:id="@+id/rotuloJarvis" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="JARVIS" android:textSize="12sp" android:letterSpacing="0.2" android:textColor="#EEF1F7" />
+            <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/switchPersona"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginStart="10dp" android:layout_marginEnd="10dp"
+                android:contentDescription="Trocar entre Jarvis e Mega Brain" />
+            <TextView android:id="@+id/rotuloMega" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="MEGA BRAIN" android:textSize="12sp" android:letterSpacing="0.2" android:textColor="#EEF1F7" android:alpha="0.45" />
+        </LinearLayout>
+        <TextView android:id="@+id/vozAtual" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="2dp" android:textSize="11sp" android:textColor="#5C6478" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/modoDescanso"
+            style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" android:text="Modo descanso" android:textColor="#8B93A7" android:textSize="12sp"
+            android:alpha="0.6" android:contentDescription="Modo descanso: o Jarvis para de atender até você desligar" />
+
+        <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+            <com.example.jarvisponte.AnelView android:id="@+id/anel"
+                android:layout_width="match_parent" android:layout_height="match_parent" />
+            <TextView android:id="@+id/rotuloEstado" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_gravity="center" android:textColor="#8B93A7" android:textSize="14sp" />
+        </FrameLayout>
+
+        <FrameLayout android:id="@+id/caixaClima" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="72dp" android:layout_marginBottom="16dp">
+            <include layout="@layout/clima_proprio" />
+        </FrameLayout>
+    </LinearLayout>
+    <!-- modo desenvolvedor: só nesta página, canto superior direito, longe da borda -->
+    <TextView android:id="@+id/dev" android:layout_width="56dp" android:layout_height="56dp"
+        android:layout_gravity="top|end" android:layout_marginTop="28dp" android:layout_marginEnd="28dp"
+        android:gravity="center" android:text="⚙" android:textSize="20sp" android:textColor="#3A4152"
+        android:background="?attr/selectableItemBackgroundBorderless" android:clickable="true" android:focusable="true"
+        android:contentDescription="Modo desenvolvedor" />
+</FrameLayout>

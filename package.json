@@ -1,0 +1,34 @@
+{
+  "name": "jarvis",
+  "private": true,
+  "version": "0.0.1",
+  "description": "Assistente pessoal por voz - dashboard, cérebro local e celular",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "jarvis": "node scripts/jarvis.mjs",
+    "painel": "npm run build -w apps/dashboard",
+    "dev": "npm run dev -w apps/dashboard",
+    "protocolo-zero": "node scripts/protocolo-zero.mjs on",
+    "liberar": "node scripts/protocolo-zero.mjs off",
+    "test:guard": "node scripts/test-guard.mjs",
+    "cerebro": "node apps/core/src/server.mjs",
+    "test": "npm test -w apps/core && node scripts/test-guard.mjs && python apps/voz/teste_voz.py",
+    "hash-senha": "node scripts/hash-senha.mjs",
+    "senha-alternativa": "node scripts/hash-senha.mjs alternativa",
+    "voz": "python apps/voz/voz.py",
+    "moodle-token": "node scripts/moodle-token.mjs",
+    "verificar-rede": "powershell -ExecutionPolicy Bypass -File scripts/verificar-rede.ps1",
+    "test:voz": "python apps/voz/teste_voz.py",
+    "testar-ia": "node scripts/testar-ia.mjs",
+    "testar-cenarios": "node scripts/testar-cenarios.mjs",
+    "testar-ao-vivo": "node scripts/testar-ao-vivo.mjs",
+    "testar-obsidian": "node scripts/testar-obsidian.mjs",
+    "testar-classificador": "node scripts/testar-classificador.mjs",
+    "testar-gemini": "node scripts/testar-gemini.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

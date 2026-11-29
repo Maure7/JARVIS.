@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.google.android.material.button.MaterialButton android:id="@+id/pcLigar"
+        style="@style/Widget.Material3.Button.TonalButton"
+        android:layout_width="220dp" android:layout_height="64dp" android:text="Ligar o PC" />
+    <FrameLayout android:layout_width="220dp" android:layout_height="64dp" android:layout_marginTop="16dp">
+        <com.google.android.material.button.MaterialButton android:id="@+id/pcDesligar"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent" android:layout_height="match_parent" android:text="Segure para desligar" />
+        <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/pcProgresso"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom"
+            android:layout_marginStart="18dp" android:layout_marginEnd="18dp" android:layout_marginBottom="10dp"
+            android:max="100" android:visibility="invisible" app:trackCornerRadius="2dp" app:indicatorColor="#FF3358" />
+    </FrameLayout>
+    <com.google.android.material.button.MaterialButton android:id="@+id/pcCancelar"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="220dp" android:layout_height="56dp" android:layout_marginTop="8dp"
+        android:text="Cancelar desligamento" android:textColor="#FF3358" android:visibility="gone" />
+</merge>

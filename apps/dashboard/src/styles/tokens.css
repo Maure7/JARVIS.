@@ -1,0 +1,89 @@
+/* =====================================================================
+   DESIGN TOKENS DO JARVIS
+   Camadas:  1) escala fixa (espaço, raio, tipo, movimento)
+             2) TEMA  -> só a cor de destaque e o "tom" do fundo
+             3) MODO  -> claro/escuro: superfícies, texto, tinta
+   Componentes usam SÓ tokens semânticos (--surface, --text, --accent...).
+   ===================================================================== */
+
+:root {
+  /* Espaço (base 4px) */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-8: 32px;
+  /* Raios concêntricos: um card de raio R com padding P tem filhos com raio R-P */
+  --r-xs: 8px; --r-sm: 12px; --r-md: 16px; --r-lg: 22px; --r-pill: 999px;
+  /* Tipografia (fontes do próprio Windows 11, sem download) */
+  --font-ui: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Code", "Cascadia Mono", Consolas, ui-monospace, monospace;
+  --t-xs: .6875rem; --t-sm: .8125rem; --t-md: .9375rem; --t-lg: 1.125rem;
+  /* Movimento */
+  --dur-1: 140ms; --dur-2: 260ms; --dur-3: 480ms; --dur-4: 800ms;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);          /* desaceleração longa, "premium" */
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);    /* mola com leve ultrapassagem */
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  /* Layout */
+  --sidebar: 64px; --col-esq: clamp(260px, 19vw, 340px); --col-dir: clamp(280px, 21vw, 360px);
+}
+
+/* ---------- TEMAS: destaque + matiz do fundo ---------- */
+[data-theme="dourado"] { --accent: #f2c14e; --accent-2: #ffe29a; --accent-3: #c9861a; --hue: 45;  --on-accent: #1a1204; }
+[data-theme="neon"]    { --accent: #ff3358; --accent-2: #ff8aa0; --accent-3: #b3123a; --hue: 350; --on-accent: #ffffff; }
+[data-theme="cyber"]   { --accent: #3b8bff; --accent-2: #7fe7ff; --accent-3: #1d4fd6; --hue: 220; --on-accent: #ffffff; }
+[data-theme="realeza"] { --accent: #9b6bff; --accent-2: #d6c2ff; --accent-3: #5b2fd1; --hue: 268; --on-accent: #ffffff; }
+[data-theme="lima"]    { --accent: #b6ff3b; --accent-2: #e8ffb0; --accent-3: #6fb51b; --hue: 95;  --on-accent: #0f1a03; }
+
+/* ---------- MODO ESCURO ---------- */
+[data-mode="dark"] {
+  --bg: oklch(.13 .012 var(--hue));
+  --bg-2: oklch(.17 .02 var(--hue));
+  --surface: oklch(1 0 0 / .045);
+  --surface-2: oklch(1 0 0 / .075);
+  --surface-hover: oklch(1 0 0 / .085);
+  --border: oklch(1 0 0 / .09);
+  --border-strong: oklch(1 0 0 / .16);
+  --text: oklch(.96 .005 var(--hue));
+  --text-2: oklch(.78 .01 var(--hue));
+  --muted: oklch(.62 .015 var(--hue));
+  /* "Tinta": superfícies sólidas de destaque (dock, logs, bolhas) */
+  --ink: oklch(.16 .015 var(--hue) / .82);
+  --ink-text: oklch(.96 .005 var(--hue));
+  --ink-muted: oklch(.66 .015 var(--hue));
+  --ink-border: oklch(1 0 0 / .1);
+  --shadow: 0 1px 0 oklch(1 0 0 / .06) inset, 0 24px 60px -28px oklch(0 0 0 / .8);
+  --glow: color-mix(in oklab, var(--accent) 55%, transparent);
+  --scrim: oklch(0 0 0 / .55);
+  color-scheme: dark;
+}
+
+/* ---------- MODO CLARO ----------
+   Nunca branco puro: cinza "porcelana" levemente tingido pelo tema.
+   Elementos flutuantes (barra lateral, dock, logs, resposta) ficam em TINTA escura,
+   e o card de prazo ganha a cor de destaque, para descansar a vista. */
+[data-mode="light"] {
+  --bg: oklch(.9 .012 var(--hue));
+  --bg-2: oklch(.86 .02 var(--hue));
+  --surface: oklch(.985 .004 var(--hue) / .62);
+  --surface-2: oklch(.985 .004 var(--hue) / .8);
+  --surface-hover: oklch(.995 .003 var(--hue) / .82);
+  --border: oklch(.3 .02 var(--hue) / .1);
+  --border-strong: oklch(.3 .02 var(--hue) / .18);
+  --text: oklch(.2 .015 var(--hue));
+  --text-2: oklch(.36 .015 var(--hue));
+  --muted: oklch(.48 .015 var(--hue));
+  --ink: oklch(.18 .018 var(--hue) / .94);
+  --ink-text: oklch(.96 .005 var(--hue));
+  --ink-muted: oklch(.7 .015 var(--hue));
+  --ink-border: oklch(1 0 0 / .08);
+  --shadow: 0 1px 0 oklch(1 0 0 / .7) inset, 0 18px 40px -24px oklch(.25 .03 var(--hue) / .45);
+  --glow: color-mix(in oklab, var(--accent) 40%, transparent);
+  --scrim: oklch(.2 .02 var(--hue) / .35);
+  color-scheme: light;
+}
+/* No claro, temas muito claros (dourado/lima) escurecem o destaque usado em TEXTO,
+   para manter contraste sobre o fundo claro. */
+[data-mode="light"] { --accent-text: color-mix(in oklab, var(--accent) 55%, oklch(.25 .05 var(--hue))); }
+[data-mode="dark"]  { --accent-text: var(--accent); }
+
+/* Movimento reduzido: pelo botão OU pelo Windows */
+[data-motion="reduced"] { --dur-1: 0ms; --dur-2: 0ms; --dur-3: 0ms; --dur-4: 0ms; }
+@media (prefers-reduced-motion: reduce) { :root { --dur-1: 0ms; --dur-2: 0ms; --dur-3: 0ms; --dur-4: 0ms; } }

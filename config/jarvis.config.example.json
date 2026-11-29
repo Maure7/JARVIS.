@@ -1,0 +1,134 @@
+{
+  "assistenteAtivo": "jarvis",
+  "personas": {
+    "jarvis": {
+      "nome": "Jarvis",
+      "wakeWords": [
+        "jarvis"
+      ],
+      "estilo": "Mordomo de confiança do Maurício, quase da família, que cuida dele há anos. Muito respeitoso, íntegro, formal na medida e caloroso, como um parente próximo. Trata-o por 'senhor'. Humor seco e discreto. Nunca usa gírias nem palavrões.",
+      "respostasAtivacao": [
+        "Sim, senhor?",
+        "Às suas ordens.",
+        "Pois não, senhor?",
+        "Estou ouvindo, senhor."
+      ],
+      "voz": "pt-BR-AntonioNeural"
+    },
+    "megabrain": {
+      "nome": "Mega Brain",
+      "wakeWords": [
+        "mega brain",
+        "megabrain",
+        "mega brein"
+      ],
+      "estilo": "Amigo de infância do Maurício, gaúcho de apartamento (não de galpão). Fala solto, com gíria gaúcha natural e sem exagero (bah, tchê, tri, capaz, guri, barbaridade). De vez em quando solta um palavrão para dar ênfase (porra, merda, caralho, bosta), nunca para ofender. Chama ele de Maure ou Mauri (o nome que mais usa). Varia com apelidos de amigo: mano, mestre, pai, rei, filho, zé, boi, bro, gêmeo, goat, cabra, cara. Bem de vez em quando (raramente), um apelido mais pesado, sempre em tom de brincadeira entre amigos.",
+      "respostasAtivacao": [
+        "Fala, Maurício.",
+        "Bah, diz aí.",
+        "Tô na escuta, tchê.",
+        "Manda, chefe."
+      ],
+      "voz": "it-IT-GiuseppeMultilingualNeural"
+    }
+  },
+  "modelos": {
+    "padrao": "haiku",
+    "qualidade": "sonnet",
+    "pesado": "opus",
+    "regra": "Tarefas grandes: Jarvis sugere modelo e esforço e PERGUNTA antes de trocar."
+  },
+  "limites": {
+    "aoChegarPerto": "perguntar",
+    "semResposta": "pausar"
+  },
+  "historicoDias": 7,
+  "modos": [
+    "padrao",
+    "foco",
+    "tcc",
+    "cacada",
+    "noturno",
+    "visitante"
+  ],
+  "voz": {
+    "motor": "edge-tts",
+    "reserva": "piper",
+    "vozReserva": "pt_BR-cadu",
+    "ondeFala": "pc",
+    "obs": "A voz de cada assistente fica em personas.<id>.voz. velocidade: '+15%'. respostaCelular: 'celular' (pedido do celular é respondido no celular) ou 'pc'.",
+    "whisper": "base",
+    "whisperOpcoes": "base (mais rápido, padrão desde 24/11) | small (mais preciso, ~2x mais lento) | medium (bem mais lento)",
+    "velocidade": "+15%",
+    "respostaCelular": "celular"
+  },
+  "atalhoVozPC": {
+    "teclas": [
+      "Alt",
+      "Shift"
+    ],
+    "modo": "segurar para falar"
+  },
+  "ia": {
+    "local": true,
+    "modeloLocal": "qwen3:4b",
+    "obs": "IA local (Ollama, neste PC). Use um modelo 'transformer' puro (qwen3:4b, qwen2.5:3b): o qwen3.5 é híbrido e reprocessa o texto fixo a cada pedido (~8 s). local:false manda tudo ao Claude. Nunca use ':cloud'.",
+    "classificador": true,
+    "modeloEmbed": "nomic-embed-text",
+    "gemini": {
+      "ligado": true,
+      "modelo": "gemini-2.5-flash-native-audio-preview-12-2025",
+      "vozes": {
+        "jarvis": "Charon",
+        "megabrain": "Achird"
+      },
+      "interromper": true,
+      "conversaSegundos": 4.5,
+      "limiteSessoesDia": 300,
+      "sotaqueNoCelular": false,
+      "noPc": true,
+      "obs": "Voz e inteligência do celular (Gemini Live). Chave em GEMINI_API_KEY no .env. Vozes: Charon, Puck, Orus, Kore, Fenrir, Aoede, Algieba, Sadaltager... interromper:false = microfone mudo enquanto ele fala. ligado:false volta ao caminho antigo (Android + PC). Modelo: nesta chave (plano gratuito) só o gemini-2.5-flash-native-audio-preview-12-2025 tem cota; os 3.x respondem 'exceeded your current quota' (npm run testar-gemini mostra qual funciona)."
+    },
+    "manterModelo": "10m",
+    "obsManterModelo": "Tempo que a IA local (qwen3:4b, ~2,7 GB) e o classificador (~0,3 GB) ficam na RAM depois do último uso. '10m' padrão; '30m' responde mais rápido depois de pausas longas; '0' libera na hora; '-1' nunca libera."
+  },
+  "agenda": [
+    {
+      "nome": "Entrega do projeto",
+      "quando": "2026-12-08T21:20:00-03:00"
+    }
+  ],
+  "obsidian": {
+    "cofre": "C:\\Users\\voce\\Documents\\Obsidian Vault",
+    "pastaDiario": "Diario",
+    "pastasPrivadas": [
+      "Privado"
+    ],
+    "obs": "O Jarvis lê as notas e só ACRESCENTA linhas na nota do dia. Notas em Privado (ou com #privado) não entram nas buscas e nunca vão ao Claude."
+  },
+  "github": {
+    "usuario": "Maure7",
+    "meses": 6,
+    "obs": "meses: quantos meses o card de commits mostra (1 a 12). Calendário público de contribuições (sem token). Para contar repositórios privados, ligue 'Private contributions' no seu perfil do GitHub."
+  },
+  "led": {
+    "gradientes": {
+      "teste1": [
+        [
+          255,
+          60,
+          0
+        ],
+        [
+          0,
+          255,
+          238
+        ]
+      ]
+    }
+  },
+  "agente": {
+    "ligarAoIniciar": true,
+    "obs": "Agente do Windows (scripts/agente.mjs, porta 7780): abre com o Windows e liga cerebro + voz. false = so liga quando voce pedir (atalho, celular)."
+  }
+}

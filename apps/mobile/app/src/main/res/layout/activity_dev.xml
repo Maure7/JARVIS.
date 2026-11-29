@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/raizDev" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#000000">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+        android:paddingStart="18dp" android:paddingEnd="18dp" android:paddingTop="20dp" android:paddingBottom="40dp">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"
+            android:gravity="center_vertical" android:layout_marginBottom="16dp">
+            <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:text="Modo desenvolvedor" android:textSize="24sp" android:fontFamily="sans-serif-light" android:textColor="#EEF1F7" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/devAjuda"
+                style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="?" android:contentDescription="Ajuda desta tela" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/devVoltar"
+                style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Voltar" />
+        </LinearLayout>
+
+        <!-- PC -->
+        <LinearLayout style="@style/Cartao">
+            <TextView style="@style/TituloCartao" android:text="Conexão com o PC" />
+            <TextView style="@style/Rotulo" android:text="Token (64 caracteres, do .env do PC)" />
+            <EditText android:id="@+id/token" style="@style/Campo" android:inputType="textPassword" android:hint="cole aqui" />
+            <TextView style="@style/Rotulo" android:text="IP do PC" />
+            <EditText android:id="@+id/host" style="@style/Campo" android:inputType="text" />
+            <TextView style="@style/Rotulo" android:text="MAC do PC (cabo, para ligar à distância; o PC informa sozinho)" />
+            <EditText android:id="@+id/pcMac" style="@style/Campo" android:inputType="textCapCharacters" android:hint="AA:BB:CC:DD:EE:FF" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+                <com.google.android.material.button.MaterialButton android:id="@+id/salvar" style="@style/BotaoTom" android:text="Salvar" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/testarPc" style="@style/BotaoTom" android:layout_marginEnd="0dp" android:text="Testar" />
+            </LinearLayout>
+            <TextView android:id="@+id/resultadoPc" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Sutil" android:layout_marginTop="6dp" />
+        </LinearLayout>
+
+        <!-- Serviços -->
+        <LinearLayout style="@style/Cartao">
+            <TextView style="@style/TituloCartao" android:text="Serviços" />
+            <TextView style="@style/Rotulo" android:text="Ponte (eventos do PC → LED)" />
+            <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Sutil" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <com.google.android.material.button.MaterialButton android:id="@+id/iniciar" style="@style/BotaoTom" android:text="Iniciar" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/parar" style="@style/BotaoTom" android:layout_marginEnd="0dp" android:text="Parar" />
+            </LinearLayout>
+            <TextView style="@style/Rotulo" android:text="Escuta (Jarvis / Mega Brain)" />
+            <TextView android:id="@+id/statusEscuta" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Sutil" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <com.google.android.material.button.MaterialButton android:id="@+id/iniciarEscuta" style="@style/BotaoTom" android:text="Iniciar" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/pararEscuta" style="@style/BotaoTom" android:layout_marginEnd="0dp" android:text="Parar" />
+            </LinearLayout>
+            <TextView android:id="@+id/rotuloGanho" style="@style/Rotulo" android:text="Sensibilidade do &quot;Jarvis&quot;" />
+            <SeekBar android:id="@+id/ganhoEscuta" android:layout_width="match_parent" android:layout_height="40dp"
+                android:min="1" android:max="8" />
+            <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/fonteMicLonge"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Microfone para ouvir de longe (ganho automático)" />
+            <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/usarGemini"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Voz e inteligência do Gemini (conversa em tempo real)" />
+            <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/reconhecimentoAndroid"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Transcrever no celular (offline, mais rápido)" />
+            <TextView android:id="@+id/statusReconhecimento" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Sutil" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/bateria" style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Liberar da economia de bateria" />
+        </LinearLayout>
+
+        <!-- LED -->
+        <LinearLayout style="@style/Cartao">
+            <TextView style="@style/TituloCartao" android:text="Fita LED" />
+            <TextView style="@style/Rotulo" android:text="Endereço Bluetooth (MAC)" />
+            <EditText android:id="@+id/mac" style="@style/Campo" android:inputType="textCapCharacters" />
+            <TextView android:id="@+id/statusLed" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Sutil" android:layout_marginTop="6dp" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+                <com.google.android.material.button.MaterialButton android:id="@+id/testeLigar" style="@style/BotaoTom" android:text="Ligar" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/testeDesligar" style="@style/BotaoTom" android:layout_marginEnd="0dp" android:text="Desligar" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <com.google.android.material.button.MaterialButton android:id="@+id/corVermelho" style="@style/BotaoTom" android:text="Verm." />
+                <com.google.android.material.button.MaterialButton android:id="@+id/corVerde" style="@style/BotaoTom" android:text="Verde" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/corAzul" style="@style/BotaoTom" android:layout_marginEnd="0dp" android:text="Azul" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Clima -->
+        <LinearLayout style="@style/Cartao">
+            <TextView style="@style/TituloCartao" android:text="Clima" />
+            <TextView style="@style/Rotulo" android:text="Cidade (só o nome exibido)" />
+            <EditText android:id="@+id/cidade" style="@style/Campo" android:inputType="text" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginEnd="8dp">
+                    <TextView style="@style/Rotulo" android:text="Latitude" />
+                    <EditText android:id="@+id/lat" style="@style/Campo" android:inputType="numberSigned|numberDecimal" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+                    <TextView style="@style/Rotulo" android:text="Longitude" />
+                    <EditText android:id="@+id/lon" style="@style/Campo" android:inputType="numberSigned|numberDecimal" />
+                </LinearLayout>
+            </LinearLayout>
+            <TextView android:id="@+id/statusClima" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Sutil" android:layout_marginTop="6dp" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+                <com.google.android.material.button.MaterialButton android:id="@+id/escolherWidget" style="@style/BotaoTom" android:text="Usar widget" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/climaProprioBtn" style="@style/BotaoTom" android:layout_marginEnd="0dp" android:text="Clima próprio" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Tela -->
+        <LinearLayout style="@style/Cartao">
+            <TextView style="@style/TituloCartao" android:text="Tela e burn-in" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginEnd="8dp">
+                    <TextView style="@style/Rotulo" android:text="Noite começa (hora)" />
+                    <EditText android:id="@+id/noiteInicio" style="@style/Campo" android:inputType="number" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+                    <TextView style="@style/Rotulo" android:text="Noite termina (hora)" />
+                    <EditText android:id="@+id/noiteFim" style="@style/Campo" android:inputType="number" />
+                </LinearLayout>
+            </LinearLayout>
+            <TextView android:id="@+id/rotuloBrilhoDia" style="@style/Rotulo" />
+            <SeekBar android:id="@+id/brilhoDia" android:layout_width="match_parent" android:layout_height="40dp" android:min="5" android:max="100" />
+            <TextView android:id="@+id/rotuloBrilhoNoite" style="@style/Rotulo" />
+            <SeekBar android:id="@+id/brilhoNoite" android:layout_width="match_parent" android:layout_height="40dp" android:min="1" android:max="100" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/testarNoite" style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ver o modo noturno agora" />
+        </LinearLayout>
+
+        <!-- Testes -->
+        <LinearLayout style="@style/Cartao">
+            <TextView style="@style/TituloCartao" android:text="Testes" />
+            <TextView style="@style/Rotulo" android:text="Anel (volta sozinho em 3 s)" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <com.google.android.material.button.MaterialButton android:id="@+id/tOuvindo" style="@style/BotaoTom" android:text="Ouvir" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/tPensando" style="@style/BotaoTom" android:text="Pensar" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/tFalando" style="@style/BotaoTom" android:text="Falar" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/tErro" style="@style/BotaoTom" android:layout_marginEnd="0dp" android:text="Erro" />
+            </LinearLayout>
+            <com.google.android.material.button.MaterialButton android:id="@+id/tWol" style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Enviar Wake-on-LAN" />
+            <TextView style="@style/Rotulo" android:text="Registro (só nesta tela, nada é enviado)" />
+            <TextView android:id="@+id/registro" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:fontFamily="monospace" android:textSize="11sp" android:textColor="#8B93A7" android:textIsSelectable="true" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

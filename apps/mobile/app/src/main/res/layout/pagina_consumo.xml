@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Consumo das IAs. Sem variante de paisagem: os anéis ficam lado a lado nas duas orientações. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="24dp" android:gravity="center_horizontal">
+
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Consumo das IAs"
+        android:textSize="26sp" android:fontFamily="sans-serif-light" android:textColor="#EEF1F7" android:layout_marginTop="16dp" />
+    <TextView android:id="@+id/consumoStatus" android:layout_width="match_parent" android:layout_height="wrap_content"
+        style="@style/Sutil" android:text="Atualizando…" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:orientation="horizontal" android:gravity="center">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:orientation="vertical" android:gravity="center_horizontal">
+            <com.example.jarvisponte.ConsumoAnel android:id="@+id/anelClaude" android:layout_width="150dp" android:layout_height="150dp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Claude · janela de 5 h"
+                android:textColor="#EEF1F7" android:textSize="16sp" android:layout_marginTop="12dp" />
+            <TextView android:id="@+id/claudeTexto" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:gravity="center" android:textColor="#8B93A7" android:textSize="13sp" android:layout_marginTop="4dp" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:orientation="vertical" android:gravity="center_horizontal">
+            <com.example.jarvisponte.ConsumoAnel android:id="@+id/anelGemini" android:layout_width="150dp" android:layout_height="150dp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Gemini · hoje"
+                android:textColor="#EEF1F7" android:textSize="16sp" android:layout_marginTop="12dp" />
+            <TextView android:id="@+id/geminiTexto" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:gravity="center" android:textColor="#8B93A7" android:textSize="13sp" android:layout_marginTop="4dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:textColor="#5A6172" android:textSize="12sp" android:layout_marginBottom="24dp"
+        android:text="Estimativa pelo que o JARVIS e o Claude Code do PC gastaram. Você recebe um aviso quando a janela do Claude zerar." />
+</LinearLayout>

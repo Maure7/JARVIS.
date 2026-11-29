@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+.jarvis/
+secrets/
+*.pem
+*.key
+.DS_Store
+Thumbs.db
+trabalhos/
+__pycache__/
+*.pyc
+*.zip

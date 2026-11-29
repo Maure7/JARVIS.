@@ -1,0 +1,6 @@
+@echo off
+chcp 65001 >nul
+title JARVIS
+cd /d "%~dp0"
+node scripts\ligar.mjs %*
+if errorlevel 1 pause

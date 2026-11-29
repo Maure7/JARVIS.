@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="24dp" android:gravity="center_horizontal">
+
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Computador"
+        android:textSize="26sp" android:fontFamily="sans-serif-light" android:textColor="#EEF1F7" android:layout_marginTop="16dp" />
+    <TextView android:id="@+id/pcStatus" android:layout_width="match_parent" android:layout_height="wrap_content"
+        style="@style/Sutil" android:text="Verificando…" />
+
+    <!-- liga/desliga o JARVIS e a voz sem ir até o PC (fala com o agente do Windows, porta 7780) -->
+    <LinearLayout android:id="@+id/pcServicos" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="20dp" android:orientation="vertical">
+        <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/swJarvis"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp"
+            android:text="JARVIS  ·  cérebro e painel" android:textColor="#EEF1F7" android:textSize="16sp" />
+        <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/swVoz"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp"
+            android:text="Voz  ·  microfone do PC" android:textColor="#EEF1F7" android:textSize="16sp" />
+        <TextView android:id="@+id/pcAgente" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="#5A6172" android:textSize="12sp" />
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/pcBotoes" android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+        <include layout="@layout/pc_botoes" />
+    </LinearLayout>
+
+    <TextView android:id="@+id/pcDica" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:textColor="#5A6172" android:textSize="12sp" android:layout_marginBottom="24dp"
+        android:text="Para desligar, segure o botão por 2 segundos. Você ainda terá 60 s para cancelar." />
+</LinearLayout>

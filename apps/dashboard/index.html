@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="cyber" data-mode="dark" data-persona="jarvis" data-estado="ocioso">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <!-- iPhone: "Adicionar à Tela de Início" abre em tela cheia, como um app -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="JARVIS" />
+  <meta name="theme-color" content="#0b1220" />
+  <link rel="apple-touch-icon" href="/icone-180.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="color-scheme" content="dark light" />
+  <title>JARVIS</title>
+</head>
+<body>
+  <!-- Emblemas das duas personas (desenhados em SVG, usados com <use>) -->
+  <svg width="0" height="0" class="sr-only" aria-hidden="true">
+    <symbol id="emb-jarvis" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6">
+      <circle cx="24" cy="24" r="21" opacity=".35"/>
+      <circle cx="24" cy="24" r="15" stroke-dasharray="4 3"/>
+      <circle cx="24" cy="24" r="7" fill="currentColor" fill-opacity=".18"/>
+      <path d="M24 13 L33.5 29.5 L14.5 29.5 Z" stroke-linejoin="round"/>
+      <path d="M24 3v4M24 41v4M3 24h4M41 24h4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="emb-megabrain" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+      <path d="M17 9a7 7 0 0 0-7 7 7 7 0 0 0-3 12 7 7 0 0 0 6 10 6 6 0 0 0 11 1V11a6 6 0 0 0-7-2Z"/>
+      <path d="M31 9a7 7 0 0 1 7 7 7 7 0 0 1 3 12 7 7 0 0 1-6 10 6 6 0 0 1-11 1V11a6 6 0 0 1 7-2Z"/>
+      <circle cx="16" cy="20" r="2" fill="currentColor"/><circle cx="32" cy="20" r="2" fill="currentColor"/>
+      <circle cx="17" cy="31" r="2" fill="currentColor"/><circle cx="31" cy="31" r="2" fill="currentColor"/>
+      <path d="M16 20l1 11M32 20l-1 11M16 20h-4M32 20h4" opacity=".6"/>
+    </symbol>
+  </svg>
+
+  <div class="fundo" aria-hidden="true"></div>
+
+  <div class="app">
+    <!-- ============ BARRA LATERAL ============ -->
+    <nav class="glass lateral entra" style="--d:0" aria-label="Navegação principal">
+      <svg class="emblema" aria-hidden="true"><use href="#emb-jarvis" id="emblema-uso"/></svg>
+      <button class="nav-btn ativo" id="nav-painel" data-tela="painel" data-dica="Painel" aria-label="Painel" aria-current="page"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></button>
+      <button class="nav-btn" id="nav-obsidian" data-tela="obsidian" data-dica="Obsidian · galáxia de notas  (O)" aria-label="Obsidian: galáxia de notas"><svg viewBox="0 0 24 24"><path d="M12 2.8l6.2 4.6-1.3 9.4L12 21.2 7.1 16.8 5.8 7.4z"/><path d="M12 2.8l-1.6 7.4 1.6 11M18.2 7.4l-7.8 2.8M5.8 7.4l4.6 2.8 6.5 6.6" opacity=".55"/></svg></button>
+      <button class="nav-btn" id="abrir-roda" data-dica="LED do quarto (roda de cores)" aria-label="Abrir roda de cores da LED"><svg viewBox="0 0 24 24"><path d="M9 17.5h6M10 20.5h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2v1.5h5V16c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg></button>
+      <div class="flex-1"></div>
+      <button class="nav-btn" id="abrir-logs" data-dica="Histórico completo  (L)" aria-label="Abrir histórico completo"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9"/></svg></button>
+      <button class="nav-btn" id="abrir-ajustes" data-dica="Aparência  (A)" aria-label="Abrir aparência"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></button>
+    </nav>
+
+    <div class="principal">
+      <!-- ============ TOPO ============ -->
+      <header class="topo entra" style="--d:1">
+        <div class="glass seletor-persona" id="seletor-persona" role="radiogroup" aria-label="Assistente ativo">
+          <span class="indicador" aria-hidden="true"></span>
+          <button role="radio" data-p="jarvis" aria-checked="true"><svg aria-hidden="true"><use href="#emb-jarvis"/></svg>Jarvis</button>
+          <button role="radio" data-p="megabrain" aria-checked="false"><svg aria-hidden="true"><use href="#emb-megabrain"/></svg>Mega Brain</button>
+        </div>
+        <span id="persona" class="sr-only">Jarvis</span>
+        <span class="glass chip">Modo: <b id="modo-atual">padrão</b></span>
+        <span class="glass chip" id="zero-status"><span class="ponto ok" aria-hidden="true"></span> Sistema liberado</span>
+        <div class="flex-1"></div>
+        <span class="glass chip" id="conexao" title="Para ligar: npm run cerebro"><span class="ponto" aria-hidden="true"></span> conectando…</span>
+        <span class="glass chip tabular" id="relogio">--:--</span>
+        <button class="glass chip faq-btn" id="abrir-faq" aria-label="Ajuda desta tela" title="Ajuda desta tela  (?)">?</button>
+      </header>
+
+      <main class="conteudo" id="tela-painel">
+        <!-- ============ COLUNA ESQUERDA ============ -->
+        <section class="coluna" aria-label="Prazos e projetos">
+          <article class="card prazo destaque entra" style="--d:2">
+            <div class="card-topo"><p class="eyebrow">Próximo prazo</p><span class="tag" id="prazo-dias">--</span></div>
+            <h3 class="titulo-card mt-1" id="prazo-titulo">Carregando…</h3>
+            <p class="numero" id="contagem">--</p>
+            <div class="prazo-barra" aria-hidden="true"><span id="prazo-progresso" style="width:0%"></span></div>
+            <p class="eyebrow mt-2" style="letter-spacing:.08em" id="prazo-quando"></p>
+          </article>
+
+          <article class="card cresce entra card-carrossel" style="--d:3" aria-labelledby="titulo-trabalhos">
+            <div class="card-topo">
+              <p class="eyebrow carrossel-titulo" id="titulo-trabalhos" aria-live="polite">Trabalhos · Moodle</p>
+              <button class="btn-texto" id="atualizar-trabalhos" aria-label="Atualizar" title="Atualizar">↻</button>
+            </div>
+            <div class="carrossel" id="carrossel" tabindex="0" role="region" aria-roledescription="carrossel" aria-label="Trabalhos e Obsidian. Arraste para o lado ou use as setas.">
+              <div class="carrossel-trilho" id="carrossel-trilho">
+                <section class="slide" data-titulo="Trabalhos · Moodle" aria-roledescription="slide" aria-label="1 de 4: Trabalhos do Moodle">
+                  <ul id="trabalhos" class="lista-trabalhos" aria-live="polite"><li class="vazio">Carregando…</li></ul>
+                </section>
+                <section class="slide" data-titulo="Tarefas · Obsidian" aria-roledescription="slide" aria-label="2 de 4: Tarefas abertas do Obsidian">
+                  <ul id="car-tarefas" class="lista-notas"><li class="vazio">Carregando…</li></ul>
+                </section>
+                <section class="slide" data-titulo="Notas recentes · Obsidian" aria-roledescription="slide" aria-label="3 de 4: Notas recentes do Obsidian">
+                  <ul id="car-recentes" class="lista-notas"><li class="vazio">Carregando…</li></ul>
+                </section>
+                <section class="slide" data-titulo="Cofre · em números" aria-roledescription="slide" aria-label="4 de 4: O cofre em números">
+                  <div id="car-numeros" class="mini-numeros"></div>
+                </section>
+              </div>
+            </div>
+            <div class="carrossel-pontos" id="carrossel-pontos" role="tablist" aria-label="Escolher painel"></div>
+          </article>
+
+          <article class="card entra compacto-oculta" style="--d:4">
+            <p class="eyebrow">Próximos marcos</p>
+            <div class="marcos"><ol id="marcos"></ol></div>
+          </article>
+        </section>
+
+        <!-- ============ CENTRO ============ -->
+        <section class="centro" aria-label="Central">
+          <div class="marca entra" style="--d:2">
+            <div>
+              <h1 class="marca-nome" id="marca-nome">J.A.R.V.I.S.</h1>
+              <p class="marca-sub" id="marca-sub">Mordomo digital · Sant'Ana do Livramento</p>
+            </div>
+            <div class="github-flutua">
+              <article class="card github" aria-labelledby="titulo-github">
+                <div class="card-topo">
+                  <p class="eyebrow" id="titulo-github">
+                    <svg class="gh-icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v5.8M12 15.2V21"/></svg>
+                    Commits · <a id="gh-usuario" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  </p>
+                  <span class="tag tabular" id="gh-total" title="Contribuições nos últimos 6 meses">—</span>
+                </div>
+                <div class="gh-grade" id="gh-grade" role="img" aria-label="Contribuições no GitHub por dia"></div>
+                <div class="gh-rodape">
+                  <span><b class="tabular" id="gh-semana">—</b> em 7 dias</span>
+                  <span><b class="tabular" id="gh-seq">—</b> <span id="gh-seq-rotulo">dias seguidos</span></span>
+                  <span class="gh-legenda" aria-hidden="true">menos <i data-nivel="0"></i><i data-nivel="1"></i><i data-nivel="2"></i><i data-nivel="3"></i><i data-nivel="4"></i> mais</span>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div id="globo" class="globo" role="img" aria-label="Globo interativo. Arraste para girar; Shift + rolagem para aproximar.">
+            <div class="globo-legenda"><span>Sant'Ana do Livramento · Rivera</span><span>Montevidéu · Porto Alegre · São Paulo</span></div>
+            <button class="globo-pausa glass" id="globo-pausa" aria-pressed="false" title="Pausar rotação do globo">
+              <svg class="ic-pausa" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+              <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <p class="globo-dica">Arraste para girar · <kbd>Shift</kbd> + rolagem: zoom · duplo clique: reenquadrar</p>
+          </div>
+
+          <div class="base-centro">
+            <div class="resposta glass ink" id="resposta" hidden role="status" aria-live="polite">
+              <svg class="mini-emblema" aria-hidden="true"><use href="#emb-jarvis" id="resposta-emblema"/></svg>
+              <div class="min-w-0">
+                <p class="quem" id="resposta-quem">Jarvis</p>
+                <div class="texto" id="resposta-texto"></div>
+              </div>
+              <button class="fechar" id="fechar-resposta" aria-label="Fechar resposta">✕</button>
+              <div class="confirmacao" id="confirmacao" hidden></div>
+            </div>
+
+            <form id="form-comando" class="glass ink dock" autocomplete="off">
+              <span class="estado" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <label for="comando" class="sr-only">Comando para o assistente</label>
+              <input id="comando" maxlength="4000" placeholder="Fale com o Jarvis…" />
+              <button class="btn-enviar" id="btn-enviar" type="submit" aria-label="Enviar">
+                <svg class="ic-enviar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+                <svg class="ic-cancelar" viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>
+              </button>
+            </form>
+            <p class="atalhos compacto-oculta"><span><kbd>/</kbd> escrever</span><span><kbd>Alt</kbd>+<kbd>Shift</kbd> falar</span><span><kbd>L</kbd> histórico</span><span><kbd>A</kbd> aparência</span><span><kbd>?</kbd> ajuda</span></p>
+          </div>
+        </section>
+
+        <!-- ============ COLUNA DIREITA ============ -->
+        <section class="coluna" aria-label="Uso e atividade">
+          <article class="card entra" style="--d:3">
+            <div class="card-topo"><p class="eyebrow">Uso do Pro · hoje</p><span class="tag" id="uso-modelo">—</span></div>
+            <div id="gauge" class="mx-auto mt-1 w-44"></div>
+            <p class="text-center text-xs text-muted mt-1"><span id="uso-tokens" class="tabular">0</span> tokens · <span id="uso-chamadas" class="tabular">0</span> chamadas · limite <span id="uso-limite" class="tabular">400 mil</span>/dia</p>
+          </article>
+
+          <article class="card sistema entra" style="--d:4" aria-labelledby="titulo-sistema">
+            <div class="card-topo">
+              <p class="eyebrow" id="titulo-sistema">Sistema</p>
+              <button class="tag tabular sis-ativo" id="sis-ativo" title="Atualizar agora">—</button>
+            </div>
+            <div class="sis-ram-topo"><span>RAM do PC</span><b class="tabular" id="sis-ram">—</b></div>
+            <div class="sis-barra" id="sis-barra" role="img" aria-label="Uso de RAM">
+              <span data-p="ollama"></span><span data-p="voz"></span><span data-p="node"></span><span data-p="resto"></span>
+            </div>
+            <div class="sis-legenda" aria-hidden="true">
+              <span><i data-p="ollama"></i>IA local <b class="tabular" id="sis-leg-ollama">—</b></span>
+              <span><i data-p="voz"></i>Voz <b class="tabular" id="sis-leg-voz">—</b></span>
+              <span><i data-p="node"></i>Cérebro <b class="tabular" id="sis-leg-node">—</b></span>
+            </div>
+            <ul class="sis-lista">
+              <li id="sis-ia"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg><span>IA local</span><span class="sis-valor">—</span><span class="ponto"></span></li>
+              <li id="sis-voz"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span>Voz</span><span class="sis-valor">—</span><span class="ponto"></span></li>
+              <li id="sis-celular"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg><span>Celular · LED</span><span class="sis-valor">—</span><span class="ponto"></span></li>
+            </ul>
+          </article>
+
+          <article class="card entra" style="--d:5" aria-labelledby="titulo-projetos">
+            <div class="card-topo">
+              <p class="eyebrow" id="titulo-projetos">Projetos · Obsidian</p>
+              <button class="btn-texto" id="ver-galaxia" title="Abrir a galáxia de notas">Galáxia ↗</button>
+            </div>
+            <ul id="projetos" class="lista-projetos compacta"><li class="vazio">Carregando…</li></ul>
+          </article>
+
+          <article class="card cresce entra" style="--d:6">
+            <div class="card-topo">
+              <p class="eyebrow">Atividade ao vivo</p>
+              <button class="btn-texto" id="ver-logs">Ver tudo ↗</button>
+            </div>
+            <ol id="log" class="log cresce" aria-live="off"><li class="vazio">Sem atividade ainda.</li></ol>
+          </article>
+        </section>
+      </main>
+
+      <!-- ============ TELA: OBSIDIAN (galáxia de notas) ============ -->
+      <main class="conteudo tela-obsidian" id="tela-obsidian" hidden aria-label="Obsidian: galáxia de notas">
+        <section class="coluna" aria-label="O cofre em números">
+          <article class="card destaque">
+            <div class="card-topo"><p class="eyebrow">Cofre · em números</p><span class="tag" id="obs-cofre">—</span></div>
+            <div class="obs-numeros" id="obs-numeros"></div>
+          </article>
+          <article class="card">
+            <p class="eyebrow">Tarefas</p>
+            <div class="obs-anel" id="obs-anel"></div>
+          </article>
+          <article class="card cresce">
+            <p class="eyebrow">Pastas</p>
+            <ul class="obs-barras" id="obs-pastas"></ul>
+            <p class="eyebrow mt-3">Tags</p>
+            <div class="obs-tags" id="obs-tags"></div>
+          </article>
+        </section>
+
+        <section class="centro galaxia-centro" aria-label="Galáxia de notas">
+          <div class="marca">
+            <div>
+              <h1 class="marca-nome">GALÁXIA</h1>
+              <p class="marca-sub">Cada pasta é uma galáxia · cada nota, uma estrela · cada [[link]], uma rota</p>
+            </div>
+          </div>
+          <div id="galaxia" class="galaxia" role="img" aria-label="Mapa das notas do Obsidian. Arraste para girar, role para aproximar, clique numa estrela para abrir a nota.">
+            <div class="galaxia-rotulos" id="galaxia-rotulos" aria-hidden="true"></div>
+            <div class="galaxia-dica glass" id="galaxia-dica" hidden></div>
+            <div class="galaxia-acoes">
+              <button class="glass chip" id="galaxia-centralizar" title="Voltar à visão geral">⟲ Visão geral</button>
+              <button class="glass chip" id="galaxia-fantasmas" aria-pressed="true" title="Notas citadas com [[link]] que ainda não existem">◌ Notas não criadas</button>
+            </div>
+            <p class="globo-dica">Arraste para girar · role para aproximar · clique numa estrela para abrir no Obsidian</p>
+            <p class="galaxia-vazia" id="galaxia-vazia" hidden></p>
+          </div>
+        </section>
+
+        <section class="coluna" aria-label="Atividade e tarefas">
+          <article class="card">
+            <div class="card-topo"><p class="eyebrow">Atividade · 4 semanas</p><span class="tag" id="obs-ativ-total">—</span></div>
+            <div class="obs-calor" id="obs-calor" role="img"></div>
+          </article>
+          <article class="card cresce">
+            <div class="card-topo"><p class="eyebrow">Tarefas abertas</p><button class="btn-texto" id="obs-atualizar" title="Atualizar" aria-label="Atualizar">↻</button></div>
+            <ul class="lista-notas cresce" id="obs-tarefas"></ul>
+          </article>
+          <article class="card">
+            <p class="eyebrow">Notas recentes</p>
+            <ul class="lista-notas" id="obs-recentes"></ul>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ============ JANELA: HISTÓRICO COMPLETO ============ -->
+  <dialog class="janela" id="janela-logs" aria-labelledby="titulo-logs">
+    <div class="janela-topo">
+      <h2 id="titulo-logs" class="titulo-card">Histórico de atividade <span class="text-muted text-xs font-normal">· últimos 7 dias</span></h2>
+      <div class="flex-1"></div>
+      <span class="contagem-logs" id="contagem-logs"></span>
+      <button class="btn-texto" data-faq="historico" aria-label="Ajuda do histórico" title="Ajuda">?</button>
+      <input class="campo w-56" id="busca-logs" type="search" placeholder="Buscar…" aria-label="Buscar no histórico" />
+      <button class="fechar" style="color:var(--muted)" data-fechar aria-label="Fechar">✕</button>
+    </div>
+    <div class="janela-topo filtros" id="filtros-logs" role="group" aria-label="Filtrar por tipo"></div>
+    <div class="janela-corpo"><ol class="log log-completo" id="log-completo"></ol></div>
+  </dialog>
+
+  <!-- ============ JANELA: RODA DE CORES DA LED ============ -->
+  <dialog class="janela" id="janela-roda" aria-labelledby="titulo-roda" style="width:min(520px,94vw)">
+    <div class="janela-topo">
+      <h2 id="titulo-roda" class="titulo-card">LED do quarto</h2>
+      <div class="flex-1"></div>
+      <button class="btn-texto" data-faq="led" aria-label="Ajuda da LED" title="Ajuda">?</button>
+      <button class="btn" id="roda-ligar">Ligar</button>
+      <button class="btn" id="roda-desligar">Desligar</button>
+      <button class="fechar" style="color:var(--muted)" data-fechar aria-label="Fechar">✕</button>
+    </div>
+    <div class="janela-topo roda-abas-topo">
+      <div class="segmentado" id="roda-abas" role="tablist" aria-label="Modo da LED">
+        <button role="tab" data-aba="cor" aria-pressed="true" aria-selected="true">Cor</button>
+        <button role="tab" data-aba="efeitos" aria-pressed="false" aria-selected="false">Efeitos</button>
+      </div>
+    </div>
+    <div class="janela-corpo roda-corpo" id="aba-cor" role="tabpanel">
+      <div class="roda-area">
+        <canvas id="roda-canvas" width="560" height="560" aria-label="Roda de cores: toque ou arraste para escolher"></canvas>
+        <span class="roda-mira" id="roda-mira" aria-hidden="true"></span>
+      </div>
+      <div class="roda-info">
+        <span class="roda-previa" id="roda-previa"></span>
+        <span class="tabular" id="roda-hex">#FFFFFF</span>
+        <span class="text-muted text-xs" id="roda-status"></span>
+      </div>
+      <label class="roda-brilho">
+        <span>Brilho</span>
+        <input type="range" id="roda-brilho" min="1" max="100" value="60" />
+        <span class="tabular" id="roda-brilho-valor">60%</span>
+      </label>
+      <div class="roda-presets" id="roda-presets" aria-label="Cores rápidas">
+        <button data-rgb="255,0,0" style="--c:#ff0000" aria-label="Vermelho"></button>
+        <button data-rgb="255,90,0" style="--c:#ff5a00" aria-label="Laranja"></button>
+        <button data-rgb="255,200,0" style="--c:#ffc800" aria-label="Amarelo"></button>
+        <button data-rgb="0,255,0" style="--c:#00ff00" aria-label="Verde"></button>
+        <button data-rgb="0,200,255" style="--c:#00c8ff" aria-label="Azul piscina"></button>
+        <button data-rgb="0,0,255" style="--c:#0000ff" aria-label="Azul"></button>
+        <button data-rgb="140,0,255" style="--c:#8c00ff" aria-label="Roxo"></button>
+        <button data-rgb="255,0,128" style="--c:#ff0080" aria-label="Rosa choque"></button>
+        <button data-rgb="255,150,60" style="--c:#ff963c" aria-label="Luz quente"></button>
+        <button data-rgb="255,255,255" style="--c:#ffffff" aria-label="Branco"></button>
+      </div>
+    </div>
+    <div class="janela-corpo efeitos-corpo" id="aba-efeitos" role="tabpanel" hidden>
+      <div class="ef-palco">
+        <span class="ef-previa" id="ef-previa" aria-hidden="true"></span>
+        <div class="min-w-0">
+          <p class="eyebrow">Prévia</p>
+          <p class="ef-nome" id="ef-nome">Escolha um efeito</p>
+          <p class="text-muted text-xs" id="ef-status"></p>
+        </div>
+        <button class="btn" id="ef-parar" title="Para o efeito e deixa a cor fixa">Parar efeito</button>
+      </div>
+
+      <section class="ef-secao">
+        <p class="eyebrow">Pulso</p>
+        <div class="ef-linha">
+          <input type="color" id="ef-pulso-cor" value="#ff0700" aria-label="Cor do pulso" />
+          <label class="ef-faixa"><span>Ritmo</span><input type="range" id="ef-pulso-ritmo" min="500" max="5000" step="100" value="1600" /><span class="tabular" id="ef-pulso-ritmo-v">1,6 s</span></label>
+          <button class="btn" id="ef-pulsar">Pulsar</button>
+        </div>
+      </section>
+
+      <section class="ef-secao">
+        <p class="eyebrow">Gradientes</p>
+        <div class="ef-gradientes" id="ef-gradientes"><span class="text-muted text-xs">Carregando…</span></div>
+      </section>
+
+      <section class="ef-secao">
+        <p class="eyebrow">Criar gradiente</p>
+        <div class="ef-paradas" id="ef-paradas"></div>
+        <div class="ef-linha">
+          <label class="ef-faixa"><span>Transição</span><input type="range" id="ef-transicao" min="300" max="10000" step="100" value="3000" /><span class="tabular" id="ef-transicao-v">3 s</span></label>
+          <label class="ef-check"><input type="checkbox" id="ef-vaivem" /> Vai e volta</label>
+        </div>
+        <div class="ef-linha">
+          <input class="campo" id="ef-nome-novo" maxlength="24" placeholder="Nome (para salvar e pedir por voz)" aria-label="Nome do gradiente" />
+          <button class="btn" id="ef-testar">Testar</button>
+          <button class="btn primario" id="ef-salvar">Salvar</button>
+        </div>
+      </section>
+
+      <section class="ef-secao">
+        <p class="eyebrow">Efeitos de fábrica da fita</p>
+        <div class="ef-linha">
+          <select class="campo" id="ef-nativo" aria-label="Efeito de fábrica"></select>
+          <label class="ef-faixa"><span>Velocidade</span><input type="range" id="ef-nativo-vel" min="1" max="10" value="4" aria-label="Velocidade (1 rápido, 10 lento)" /></label>
+          <button class="btn" id="ef-usar-nativo">Usar</button>
+        </div>
+      </section>
+    </div>
+  </dialog>
+
+  <!-- ============ JANELA: AJUDA (FAQ de cada tela) ============ -->
+  <dialog class="janela" id="janela-faq" aria-labelledby="titulo-faq" style="width:min(640px,94vw)">
+    <div class="janela-topo">
+      <h2 id="titulo-faq" class="titulo-card">Ajuda</h2>
+      <div class="flex-1"></div>
+      <button class="fechar" style="color:var(--muted)" data-fechar aria-label="Fechar">✕</button>
+    </div>
+    <div class="janela-topo faq-abas-topo"><div class="segmentado faq-abas" id="faq-abas" role="tablist" aria-label="Telas"></div></div>
+    <div class="janela-corpo faq-corpo" id="faq-corpo" role="tabpanel"></div>
+  </dialog>
+
+  <!-- ============ JANELA: APARÊNCIA ============ -->
+  <dialog class="janela" id="ajustes" aria-labelledby="titulo-ajustes" style="width:min(640px,92vw)">
+    <div class="janela-topo">
+      <h2 id="titulo-ajustes" class="titulo-card">Aparência</h2>
+      <div class="flex-1"></div>
+      <button class="btn-texto" data-faq="aparencia" aria-label="Ajuda da aparência" title="Ajuda">?</button>
+      <button class="fechar" style="color:var(--muted)" data-fechar aria-label="Fechar">✕</button>
+    </div>
+    <div class="janela-corpo">
+      <p class="eyebrow mb-3">Tema</p>
+      <div class="temas" id="temas"></div>
+      <div class="mt-5">
+        <div class="linha-ajuste"><span>Modo</span>
+          <div class="segmentado" id="seg-modo"><button data-v="dark">Escuro</button><button data-v="light">Claro</button></div></div>
+        <div class="linha-ajuste"><span>Movimento</span>
+          <div class="segmentado" id="seg-motion"><button data-v="full">Completo</button><button data-v="reduced">Reduzido</button></div></div>
+        <div class="linha-ajuste"><span>Destaque personalizado <span class="text-muted text-xs">(modo claro)</span></span>
+          <span class="flex items-center gap-2"><input id="destaque" type="color" value="#3b8bff" aria-label="Cor de destaque" /><button class="btn" id="limpar-destaque">Usar a do tema</button></span></div>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

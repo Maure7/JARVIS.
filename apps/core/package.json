@@ -1,0 +1,11 @@
+{
+  "name": "@jarvis/core",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Cérebro local do Jarvis (sem dependências externas)",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test \"test/*.test.mjs\""
+  }
+}

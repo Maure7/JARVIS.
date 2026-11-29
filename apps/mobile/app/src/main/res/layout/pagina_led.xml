@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="24dp" android:gravity="center_horizontal">
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Luz do quarto"
+            android:textSize="26sp" android:fontFamily="sans-serif-light" android:textColor="#EEF1F7" android:layout_marginTop="16dp" />
+        <TextView android:id="@+id/ledStatus" android:layout_width="match_parent" android:layout_height="wrap_content"
+            style="@style/Sutil" android:layout_marginBottom="20dp" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <com.google.android.material.button.MaterialButton android:id="@+id/ledLigar" style="@style/BotaoTom"
+                android:layout_height="64dp" android:text="Ligar" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/ledDesligar" style="@style/BotaoTom"
+                android:layout_height="64dp" android:layout_marginEnd="0dp" android:text="Desligar" />
+        </LinearLayout>
+
+        <GridLayout android:id="@+id/cores" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:columnCount="@integer/colunas_cor" android:layout_marginTop="24dp" android:layout_marginBottom="12dp" />
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Efeitos" style="@style/Sutil" />
+        <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:scrollbars="none" android:layout_marginBottom="16dp" android:clipToPadding="false">
+            <LinearLayout android:id="@+id/efeitos" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:paddingTop="8dp" android:paddingBottom="4dp" />
+        </HorizontalScrollView>
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Brilho" style="@style/Sutil" />
+        <SeekBar android:id="@+id/ledBrilho" android:layout_width="match_parent" android:layout_height="48dp"
+            android:min="5" android:max="100" android:progress="60" />
+
+        <TextView android:id="@+id/ledBloqueio" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:textColor="#FF3358" android:visibility="gone"
+            android:text="Protocolo Zero ativo: a luz está bloqueada." />
+    </LinearLayout>
+</ScrollView>
